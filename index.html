@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nosotros ✨</title>
+  <meta name="description" content="Nuestro mini sitio por nuestros 2 años 💞" />
+  <style>
+    /* ========= Variables & Reset ========= */
+    :root{
+      --bg: #0b0f17;
+      --bg-2:#0e1320;
+      --text: #eaf2ff;
+      --muted:#a7b3c8;
+      --accent-1:#ff6aa2; /* rosa */
+      --accent-2:#7aa8ff; /* azulito */
+      --accent-3:#ffd27a; /* dorado */
+      --card:#101625aa;
+      --blur: 16px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius:18px;
+    }
+    :root.light{
+      --bg:#fff8fb;
+      --bg-2:#fdf2f7;
+      --text:#1e2330;
+      --muted:#4b5565;
+      --accent-1:#e14c86;
+      --accent-2:#3e7bff;
+      --accent-3:#b38700;
+      --card:#ffffffcc;
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,"Noto Sans","Helvetica Neue",Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 20% -10%, #ff6aa222 0%, transparent 60%),
+        radial-gradient(1000px 500px at 110% 10%, #7aa8ff22 0%, transparent 60%),
+        linear-gradient(180deg,var(--bg),var(--bg-2));
+      overflow-x:hidden;
+    }
+    a{color:inherit}
+    .wrap{max-width:1100px;margin:auto;padding:28px}
+    .glass{
+      background: var(--card);
+      backdrop-filter: blur(var(--blur));
+      -webkit-backdrop-filter: blur(var(--blur));
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+    }
+
+    /* ========= Canvas hearts background ========= */
+    #bg{
+      position:fixed; inset:0; z-index:-1;
+    }
+
+    /* ========= Header / Hero ========= */
+    header{
+      padding:24px 0 12px;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.4px;
+    }
+    .brand .logo{
+      width:34px;height:34px;border-radius:10px;
+      background: conic-gradient(from 180deg, var(--accent-1), var(--accent-2), var(--accent-3), var(--accent-1));
+      display:grid;place-items:center;color:#fff; font-size:18px;
+      box-shadow:0 6px 18px #00000033;
+    }
+    .actions{display:flex;gap:10px}
+    button, .btn{
+      appearance:none;border:0; cursor:pointer;
+      padding:10px 14px;border-radius:12px;
+      font-weight:600; letter-spacing:.2px;
+      background:linear-gradient(135deg,var(--accent-1),var(--accent-2));
+      color:white; box-shadow:var(--shadow); transition:.2s transform ease, .2s opacity ease;
+    }
+    button.ghost{
+      background:transparent;border:1px solid #ffffff33;color:var(--text)
+    }
+    button:active{transform:scale(.98)}
+    .hero{
+      margin-top:10px; padding:32px; display:grid; gap:20px;
+      position:relative; overflow:hidden;
+    }
+    .hero .title{
+      font-size:clamp(28px, 4.8vw, 58px);
+      line-height:1.05; margin:0;
+      letter-spacing:.5px;
+    }
+    .accent{
+      background: linear-gradient(90deg,var(--accent-1), var(--accent-2));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .kpis{display:flex;flex-wrap:wrap; gap:14px}
+    .pill{
+      padding:8px 12px;border-radius:999px;font-size:14px;
+      background: #ffffff14; border:1px solid #ffffff22; color:var(--text)
+    }
+    .type{font-size:clamp(16px,2.5vw,20px); color:var(--muted); min-height:28px}
+    .scroll-hint{font-size:13px;color:var(--muted)}
+
+    /* ========= Sections ========= */
+    section{margin:26px 0}
+    .grid{
+      display:grid; gap:18px;
+      grid-template-columns: repeat(12, 1fr);
+    }
+    .card{padding:20px}
+    .span-12{grid-column: span 12}
+    .span-6{grid-column: span 6}
+    .span-4{grid-column: span 4}
+    @media (max-width:900px){
+      .span-6{grid-column: span 12}
+      .span-4{grid-column: span 12}
+    }
+
+    /* Timeline */
+    .timeline{position:relative;padding-left:14px}
+    .timeline::before{
+      content:""; position:absolute; left:6px; top:6px; bottom:6px; width:2px; background:#ffffff22
+    }
+    .event{position:relative;padding-left:18px;margin:14px 0}
+    .event::before{
+      content:""; position:absolute; left:-2px; top:6px; width:12px;height:12px;border-radius:50%;
+      background: linear-gradient(135deg,var(--accent-1),var(--accent-2));
+      box-shadow:0 0 0 4px #ffffff1a
+    }
+    .event h4{margin:0 0 2px;font-size:18px}
+    .event p{margin:0;color:var(--muted)}
+
+    /* Gallery */
+    .gallery{
+      display:grid; gap:10px; grid-template-columns: repeat(6,1fr);
+    }
+    .gallery img{
+      width:100%; height:180px; object-fit:cover; border-radius:14px; filter:saturate(1.05) contrast(1.02);
+      transition:.3s transform ease, .3s box-shadow ease;
+      box-shadow:0 10px 20px #0000002a;
+    }
+    .gallery img:hover{ transform: translateY(-4px) scale(1.02) }
+
+    @media (max-width:900px){ .gallery{grid-template-columns: repeat(2,1fr)} .gallery img{height:150px} }
+    @media (min-width:901px) and (max-width:1200px){ .gallery{grid-template-columns: repeat(3,1fr)} }
+
+    /* Modal letter */
+    dialog{
+      border:0; border-radius:18px; padding:0; width:min(680px, 92vw); color:var(--text);
+      background: var(--card); backdrop-filter: blur(var(--blur)); box-shadow: var(--shadow);
+    }
+    dialog::backdrop{background:rgba(0,0,0,.35)}
+    .modal-body{padding:22px 24px}
+    .modal-head{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:18px 22px; border-bottom:1px solid #ffffff1f;
+    }
+    .modal-head h3{margin:0}
+    .close{background:transparent;border:0;font-size:22px;color:var(--text);cursor:pointer}
+
+    /* Video */
+    .video-wrap{
+      aspect-ratio: 16 / 9; width:100%; border-radius:14px; overflow:hidden;
+      box-shadow: var(--shadow);
+    }
+    video{width:100%; height:100%; display:block; background:#000}
+
+    /* Footer */
+    footer{opacity:.8; font-size:13px; text-align:center; padding:18px 0 40px}
+    .tiny{font-size:12px;color:var(--muted)}
+
+    .event-group .group{ margin:0 0 6px; }
+    .sub{
+      margin-top:8px;
+      padding-left:14px;
+      border-left:2px dashed #ffffff22;
+    }
+    .sub .item{
+      position:relative;
+      margin:12px 0;
+      padding-left:12px;
+      scroll-snap-align: start;
+    }
+    .sub .item::before{
+      content:"";
+      position:absolute; left:-7px; top:.6em;
+      width:8px; height:8px; border-radius:50%;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      box-shadow:0 0 0 3px #ffffff1a;
+    }
+    .sub h5{ margin:0 0 4px; font-size:16px; }
+    .sub p{ margin:0; color:var(--muted); }
+
+    /* Timeline con scroll */
+    .timeline.scrollable{
+      max-height: 340px;         /* ⇦ ajusta la altura a tu gusto */
+      overflow-y: auto;
+      padding-right: 8px;
+      scroll-behavior: smooth;
+      scroll-snap-type: y proximity;  /* “salta” de evento en evento */
+      overscroll-behavior: contain;   /* evita que arrastre toda la página */
+      /* degradado sutil al final para indicar que hay más */
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 85%, rgba(0,0,0,0));
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 85%, rgba(0,0,0,0));
+    }
+
+    /* cada evento “encaja” al hacer scroll */
+    .event{ scroll-snap-align: start }
+
+    /* Scrollbar bonito — Firefox */
+    .timeline.scrollable{
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent-1) transparent;
+    }
+
+    /* Scrollbar bonito — WebKit (Chrome/Edge/Safari) */
+    .timeline.scrollable::-webkit-scrollbar{ width: 8px }
+    .timeline.scrollable::-webkit-scrollbar-thumb{
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      border-radius: 8px;
+    }
+    .timeline.scrollable::-webkit-scrollbar-track{
+      background: #ffffff14; border-radius: 8px;
+    }
+
+    /* Responsive: un poco más compacto en móviles */
+    @media (max-width: 600px){
+      .timeline.scrollable{ max-height: 280px }
+    }
+
+    
+  </style>
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">❤</div>
+        <div>Nosotros</div>
+      </div>
+      <div class="actions">
+        <button id="themeBtn" class="ghost" aria-label="Cambiar tema">🌗 Tema</button>
+        <button id="confettiBtn" title="¡Fiestita!">✨ Celebrar</button>
+      </div>
+    </header>
+
+    <section class="hero glass">
+      <h1 class="title">
+        <span id="names">Día a día <span class="accent">❤</span> desde 2023</span>
+      </h1>
+      <div class="kpis">
+        <span class="pill">Aniversario: <strong id="anniv-date">2025-09-30</strong></span>
+        <span class="pill">Años: <strong id="years">2</strong></span>
+        <span class="pill">Días juntos: <strong id="days"></strong></span>
+        <span class="pill">Próximo cumple-amor en: <strong id="count"></strong></span>
+      </div>
+      <p class="type" id="typewriter" aria-live="polite"></p>
+      <div class="scroll-hint">Desliza: hay recuerdos, galería y una carta secreta </div>
+    </section>
+
+    <section>
+      
+      <div class="grid">
+        <article class="card glass span-12">
+          <h3>Nuestra canción 🎵</h3>
+          <div class="spotify-card">
+            <!-- Reemplaza ID_DE_TU_CANCION o pega aquí el iframe que te da Spotify -->
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/6dOtVTDdiauQNBQEDOtlAB?utm_source=generator&theme=0" width="100%" height="200" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+          </div>
+      
+        </article>
+        <article class="card glass span-6">
+          <h3>Nuestra mini historia</h3>
+          <div class="timeline scrollable" id="timeline">
+            <div class="event">
+              <h4>Nuestro comienzo — “¿a dónde tan bonita?” ✨</h4>
+              <p>Tu respuesta: “para ir a verte”. como la cancionde de Kenia OS — “Malas Decisiones”.</p>
+            </div>
+
+            <div class="event">
+              <h4>Primera salida</h4>
+              <p>Sábado de final de Champions 2023, salimos a caminar muchote.</p>
+            </div>
+
+            <div class="event event-group">
+              <h4 class="group">Nuestras mejores salidas</h4>
+              <div class="sub">
+                <div class="item">
+                  <h5>Antigua Guatemala</h5>
+                  <p>Burritos; volvimos tarde y ya no te dejaron salir por un tiempo .</p>
+                </div>
+                <div class="item">
+                  <h5>Cine 🎬</h5>
+                  <p><em>Intensamente</em> con ropa deportiva; “íbamos a jugar básquet”.</p>
+                </div>
+                <div class="item">
+                  <h5>La canción del camino 🎧</h5>
+                  <p>Billie Eilish — “Birds of a Feather”.</p>
+                </div>
+                <div class="item">
+                  <h5>Zoológico 🐒</h5>
+                  <p>Paseo y fotos.</p>
+                </div>
+                <div class="item">
+                  <h5>Miraflores — luces de Navidad 🎄</h5>
+                  <p>vimos las luces porque sabes que me encantan.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="event">
+              <h4>Hoy ❤️</h4>
+              <p>Aún sin vivir juntos intentamos vernos diario. Siempre juntos.</p>
+            </div>
+          </div>
+
+        </article>
+
+        <article class="card glass span-6">
+          <h3>Nuestro video </h3>
+          <div class="video-wrap">
+            <!-- Reemplaza src por tu archivo local o ruta -->
+            <video controls poster="" id="video">
+              <source src="mi-video-aniversario.mp4" type="video/mp4" />
+              Tu navegador no soporta video HTML5, pero igual te amo.
+            </video>
+          </div>
+    
+        </article>
+    
+        <article class="card glass span-12">
+          <h3>Galería de momentitos </h3>
+          <div class="gallery" id="gallery">
+            <img src="./src/754cec90.jpg" loading="lazy">
+            <img src="./src/4d804cf2.jpg" loading="lazy">
+            <img src="./src/ab3ebeba.jpg" loading="lazy">
+            <img src="./src/095e5ef9.jpg" loading="lazy">
+            <img src="./src/351c6dd7.jpg" loading="lazy">
+            <img src="./src/2d58760d.jpg" loading="lazy">
+          </div>
+        </article>
+
+        <article class="card glass span-12">
+          <h3>Una cartita para ti mi vida</h3>
+
+          <button id="openLetter">Abrir carta</button>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      Te amo infinitamente ❤.
+    </footer>
+  </div>
+
+  <!-- Modal Letter -->
+  <dialog id="letter">
+    <div class="modal-head">
+      <h3>Mi carta para ti vida</h3>
+      <button class="close" aria-label="Cerrar" id="closeLetter">×</button>
+    </div>
+    <div class="modal-body">
+      <p>
+        Hoy celebramos dos años de ser equipo. Dos años de risas, aprendizajes,
+        abrazos que arreglan días. Gracias por ser mi apoyo en todo y siempre estar para mi cuando lo necesito
+        se que todo no es perfecto o aveces peleamos por cosas sin sentido pero eso no quiere decir que no te amo, llegaste 
+        a mi vida a mejorarlo todo Gracias por todo mi vida.
+      </p>
+      <p>
+        Gracias por ser mi persona favorita. Seguire amandote cada día, Te amo infinitamente mi chiquitina preciosa💖.
+      </p>
+    </div>
+  </dialog>
+
+  <script>
+    // ======= Helpers =======
+    const $ = sel => document.querySelector(sel);
+
+    // ======= Theme Toggle =======
+    const themeBtn = $("#themeBtn");
+    const root = document.documentElement;
+    (function initTheme(){
+      const saved = localStorage.getItem("theme") || "dark";
+      if(saved === "light") root.classList.add("light");
+    })();
+    themeBtn.addEventListener("click", ()=>{
+      root.classList.toggle("light");
+      localStorage.setItem("theme", root.classList.contains("light") ? "light" : "dark");
+    });
+
+    // ======= Typewriter message =======
+    const messages = [
+     
+      "Gracias por dos años de magia. ✨",
+      "Objetivo para el próximo año: más viajes, más fotos, más tú."
+    ];
+    const typeEl = $("#typewriter");
+    let msgIndex=0, charIndex=0, typing=true;
+    function typeLoop(){
+      const current = messages[msgIndex];
+      if(typing){
+        typeEl.textContent = current.slice(0, ++charIndex);
+        if(charIndex === current.length){ typing=false; setTimeout(typeLoop, 1200); return; }
+        setTimeout(typeLoop, 28);
+      }else{
+        typeEl.textContent = current.slice(0, --charIndex);
+        if(charIndex === 0){ typing=true; msgIndex=(msgIndex+1) % messages.length; setTimeout(typeLoop, 250); return; }
+        setTimeout(typeLoop, 14);
+      }
+    }
+    typeLoop();
+
+    // ======= Hearts Background (Canvas) =======
+    const canvas = document.getElementById("bg");
+    const ctx = canvas.getContext("2d");
+    let W,H, hearts=[];
+    function onResize(){
+      W = canvas.width = innerWidth;
+      H = canvas.height = innerHeight;
+    }
+    addEventListener("resize", onResize); onResize();
+
+    function heartPath(ctx, x,y,size){
+      ctx.moveTo(x, y + size/4);
+      ctx.bezierCurveTo(x, y, x - size/2, y, x - size/2, y + size/4);
+      ctx.bezierCurveTo(x - size/2, y + size/2, x, y + size*0.8, x, y + size);
+      ctx.bezierCurveTo(x, y + size*0.8, x + size/2, y + size/2, x + size/2, y + size/4);
+      ctx.bezierCurveTo(x + size/2, y, x, y, x, y + size/4);
+    }
+    function spawnHeart(){
+      return {
+        x: Math.random()*W,
+        y: H + Math.random()*H*0.3,
+        s: 8 + Math.random()*14,
+        vy: 0.3 + Math.random()*0.7,
+        vx: (Math.random()-.5)*0.3,
+        a: 0.15 + Math.random()*0.35
+      }
+    }
+    for(let i=0;i<60;i++) hearts.push(spawnHeart());
+    function loop(){
+      ctx.clearRect(0,0,W,H);
+      hearts.forEach(h=>{
+        h.y -= h.vy; h.x += h.vx;
+        if(h.y < -30) Object.assign(h, spawnHeart(), {y:H+20});
+        ctx.beginPath();
+        heartPath(ctx, h.x, h.y, h.s);
+        ctx.closePath();
+        ctx.fillStyle = `rgba(255, 105, 180, ${h.a})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(loop);
+    }
+    loop();
+
+    // ======= Confetti (simple) =======
+    const confettiBtn = $("#confettiBtn");
+    confettiBtn.addEventListener("click", ()=>{
+      const count = 120;
+      for(let i=0;i<count;i++){
+        const d = document.createElement("div");
+        Object.assign(d.style,{
+          position:"fixed",
+          width:"8px", height:"14px",
+          background: i%3===0 ? "var(--accent-1)" : (i%3===1 ? "var(--accent-2)" : "var(--accent-3)"),
+          left: (Math.random()*100)+"vw",
+          top: "-20px",
+          transform: `rotate(${Math.random()*360}deg)`,
+          borderRadius:"3px",
+          zIndex: 9999,
+          pointerEvents:"none",
+          transition:"transform 1.2s ease, top 1.2s ease, opacity 1.2s ease",
+        });
+        document.body.appendChild(d);
+        requestAnimationFrame(()=>{
+          d.style.top = "100vh";
+          d.style.transform += " translateY(90vh)";
+          d.style.opacity = "0";
+        });
+        setTimeout(()=> d.remove(), 1400);
+      }
+    });
+
+    // ======= Letter (modal) =======
+    const dialog = document.getElementById("letter");
+    $("#openLetter").addEventListener("click", ()=> dialog.showModal());
+    $("#closeLetter").addEventListener("click", ()=> dialog.close());
+
+    // ======= Counters (days together & next anniversary) =======
+    // Ajusta tu fecha de aniversario aquí (YYYY-MM-DD)
+    const ANNIV = '2023-09-30'; // <--- cámbiala
+    document.getElementById("anniv-date").textContent = ANNIV;
+
+    function daysBetween(a,b){ return Math.round((b - a) / (1000*60*60*24)); }
+    function fmtDays(d){
+      if(d<0) return "🎉 ¡Hoy!"; 
+      const years = Math.floor(d/365);
+      const days = d%365;
+      return years>0 ? `${years}a ${days}d` : `${d} días`;
+    }
+    function updateCounters(){
+      const start = new Date(ANNIV+"T00:00:00");
+      const now = new Date();
+      const diff = daysBetween(start, now);
+      document.getElementById("days").textContent = diff;
+
+      const thisYear = new Date(now.getFullYear(), start.getMonth(), start.getDate());
+      const next = (thisYear - now >= 0) ? thisYear : new Date(now.getFullYear()+1, start.getMonth(), start.getDate());
+      const until = daysBetween(now, next);
+      document.getElementById("count").textContent = fmtDays(until);
+      
+    }
+    updateCounters();
+
+    // ======= Accessibility niceties =======
+    // Focus trap in dialog via close on Escape is native; ensure video pausing on modal open for attention:
+    dialog.addEventListener("show", ()=> { const v=$("#video"); if(!v.paused) v.pause(); });
+
+    // ======= Tiny UX: smooth scroll on anchor clicks (if you add anchors) =======
+    document.addEventListener("click", (e)=>{
+      const a = e.target.closest('a[href^="#"]');
+      if(!a) return;
+      e.preventDefault();
+      document.querySelector(a.getAttribute("href"))?.scrollIntoView({behavior:"smooth"});
+    });
+
+    // ======= Developer quick tips in console =======
+    console.log("%c🎉 Personaliza este sitio", "font-weight:bold; font-size:16px");
+    console.log("1) Cambia ANNIV en JS y nombres en el H1.");
+    console.log("2) Reemplaza imágenes en la galería.");
+    console.log("3) Pon tu video en src del <video>.");
+  </script>
+</body>
+</html>
